@@ -1,7 +1,11 @@
-# xl-System Settings
+<h1 align="center">xl-System Settings</h1>
 
-Cinnamon's System Settings with a sidebar, favorites, Back and Forward, and an
-Overview page.
+A tidy home for Linux Mint's System Settings that helps you find what you're looking for.
+Your settings open in one window, with a sidebar to quickly see and switch between them.
+The Overview page gives you brief hardware information, Favorites for the settings you use
+most, and a few Quick controls.
+
+[Install on Linux Mint 22 and 27](#install)
 
 | Mint's System Settings | xl-System Settings |
 |---|---|
@@ -13,21 +17,6 @@ The original System Settings is not changed.
 
 This is a 0.9 test version. It is developed on Linux Mint 22.3 (Cinnamon 6.6) and
 Linux Mint 27 (Cinnamon 6.8). It needs Cinnamon 6.0 or newer.
-
-## Install
-
-Download the `.deb` file from the
-[Releases](https://github.com/xlcheese/xl-system-settings/releases) page, then run this in
-the download folder:
-
-    sudo apt install ./xl-system-settings_*_all.deb
-
-Open **xl-System Settings** from the menu. Remove it with
-`sudo apt remove xl-system-settings`.
-
-To try it without installing: `python3 src/xl-system-settings.py`
-
-To build the package yourself: `./build-deb.sh`. The result is in `dist/`.
 
 ## Screenshots
 
@@ -88,6 +77,21 @@ A backup can contain applets, which are programs. Only restore backups you made 
 
 Besides backup and restore, the menu can restart Cinnamon and open Looking Glass,
 Cinnamon's troubleshooting tool.
+
+## Install
+
+Download the `.deb` file from the
+[Releases](https://github.com/xlcheese/xl-system-settings/releases) page, then run this in
+the download folder:
+
+    sudo apt install ./xl-system-settings_*_all.deb
+
+Open **xl-System Settings** from the menu. Remove it with
+`sudo apt remove xl-system-settings`.
+
+To try it without installing: `python3 src/xl-system-settings.py`
+
+To build the package yourself: `./build-deb.sh`. The result is in `dist/`.
 
 ## If it starts slowly
 
