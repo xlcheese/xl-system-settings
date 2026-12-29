@@ -3,7 +3,9 @@
 Cinnamon's System Settings with a sidebar, favorites, Back and Forward, and an
 Overview page.
 
-![The Overview page](screenshots/xl-SystemSettingslighttheme.png)
+| Mint's System Settings | xl-System Settings |
+|---|---|
+| ![Mint's System Settings, a grid of icons](screenshots/MintSystemSettings.png) | ![xl-System Settings, a sidebar and the Overview page](screenshots/xl-SystemSettingsSideBySide.png) |
 
 It has no settings pages of its own. It loads the pages of the `cinnamon-settings`
 already on your computer, so they look and behave the same and update with Cinnamon.
@@ -31,6 +33,7 @@ To build the package yourself: `./build-deb.sh`. The result is in `dist/`.
 
 | | |
 |---|---|
+| ![Overview](screenshots/xl-SystemSettingslighttheme.png)<br>Overview, in a custom light theme | ![Overview](screenshots/xl-SystemSettings.png)<br>Overview, in a custom dark theme |
 | ![Themes](screenshots/xl-SystemSettingsThemes.png)<br>Themes | ![Backgrounds](screenshots/xl-SystemSettingsBackgrounds.png)<br>Backgrounds, in a dark theme |
 | ![Applets](screenshots/xl-SystemSettingsApplets.png)<br>Applets | ![Power Management](screenshots/xl-SystemSettingPowerManagement.png)<br>Power Management on a laptop |
 
