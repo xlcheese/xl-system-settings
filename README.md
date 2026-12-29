@@ -1,3 +1,5 @@
+<p align="center"><img src="src/icons/hicolor/scalable/apps/io.github.xlcheese.XlSystemSettings.svg" width="128" alt=""></p>
+
 <h1 align="center">xl-System Settings</h1>
 
 A tidy home for Linux Mint's System Settings that helps you find what you're looking for.
@@ -104,5 +106,8 @@ It builds on internal parts of cinnamon-settings (the `MainWindow` class), so a 
 rewrite of that program could break it. The original System Settings would still work.
 
 ## License
+
+Copyright © 2026 Wesley Hayslip. Developed with the help of Claude, an AI assistant by
+Anthropic. The settings pages are part of the Cinnamon desktop, by the Linux Mint team.
 
 GPL-2.0-or-later, like Cinnamon. See [LICENSE](LICENSE).

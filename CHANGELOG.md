@@ -2,6 +2,12 @@
 
 Versions 0.9.x are test versions. 1.0 will be the first stable release.
 
+## 0.9.4
+
+- An icon of its own, in the style of the other xl apps
+- The icon stays the same on every page, so the window is easy to find in the panel
+- New About window
+
 ## 0.9.3
 
 - Wide pages, such as Power Management on a laptop, no longer make the window wider.

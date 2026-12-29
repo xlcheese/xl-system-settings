@@ -17,7 +17,11 @@ app=$root/usr/share/$name
 install -d "$root/DEBIAN" "$root/usr/bin" "$app/icons"
 install -m 644 src/xl_*.py "$app/"
 install -m 755 src/$name.py "$app/"
-install -m 644 src/icons/*.svg "$app/icons/"
+install -m 644 src/icons/xl-*.svg "$app/icons/"
+icon=io.github.xlcheese.XlSystemSettings.svg
+for size in 16x16 24x24 32x32 scalable; do
+    install -D -m 644 src/icons/hicolor/$size/apps/$icon "$root/usr/share/icons/hicolor/$size/apps/$icon"
+done
 install -D -m 644 src/$name.desktop "$root/usr/share/applications/$name.desktop"
 install -D -m 644 README.md "$root/usr/share/doc/$name/README.md"
 install -m 644 CHANGELOG.md "$root/usr/share/doc/$name/"
@@ -32,7 +36,7 @@ Architecture: all
 Depends: python3, python3-gi, cinnamon-common (>= 6.0), dconf-cli, gir1.2-nm-1.0, gir1.2-cvc-1.0, pciutils
 Conflicts: cinnamon-settings-sidebar
 Replaces: cinnamon-settings-sidebar
-Maintainer: xlcheese <xlcheese@users.noreply.github.com>
+Maintainer: Wesley Hayslip <xlcheese@users.noreply.github.com>
 Homepage: https://github.com/xlcheese/$name
 Description: Cinnamon System Settings with a sidebar and an overview
  Shows the installed Cinnamon settings pages in one window, with a

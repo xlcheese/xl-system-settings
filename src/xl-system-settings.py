@@ -5,6 +5,8 @@
 # cinnamon-settings, subclasses its main window, and replaces the icon grid
 # with a list. Every page is Cinnamon's own code, unmodified.
 #
+# Copyright (C) 2026 Wesley Hayslip
+# Developed with the help of Claude, an AI assistant by Anthropic
 # License: GPL-2.0-or-later (same as Cinnamon)
 
 import argparse
@@ -21,7 +23,8 @@ from types import SimpleNamespace
 
 APP_ID = "xl-system-settings"
 APP_NAME = "xl-System Settings"
-VERSION = "0.9.3"  # also read by build-deb.sh
+ICON = "io.github.xlcheese.XlSystemSettings"
+VERSION = "0.9.4"  # also read by build-deb.sh
 WEBSITE = "https://github.com/xlcheese/xl-system-settings"
 HERE = os.path.dirname(os.path.realpath(__file__))
 CS_DIR = os.environ.get("CINNAMON_SETTINGS_DIR", "/usr/share/cinnamon/cinnamon-settings")
@@ -198,7 +201,8 @@ class SidebarWindow(cs.MainWindow):
         self.window.get_child().set_size_request(WIDTH, -1)
 
         self.window.set_title(APP_NAME)
-        self.window.set_icon_name("preferences-desktop")
+        Gtk.Window.set_default_icon_name(ICON)  # for the dialogs
+        self.window.set_icon_name(ICON)
         self.window.set_default_size(*self.saved_size())
         self.window.connect("key-press-event", self.on_shortcut)
         self.window.connect("button-press-event", self.on_mouse_button)
@@ -478,11 +482,17 @@ class SidebarWindow(cs.MainWindow):
     def show_about(self):
         dialog = Gtk.AboutDialog(
             transient_for=self.window, modal=True, program_name=APP_NAME, version=VERSION,
-            website=WEBSITE, website_label="GitHub",
-            logo_icon_name="preferences-desktop", license_type=Gtk.License.GPL_2_0,
-            comments="Cinnamon's System Settings with a sidebar and an Overview.\n"
-                     "The settings pages are part of the Cinnamon desktop, by the Linux Mint team."
-                     + (f"\n\nCinnamon {self.cinnamon_version}" if self.cinnamon_version else ""))
+            comments="A tidy home for Linux Mint's System Settings,\n"
+                     "with a sidebar, favorites and quick controls.",
+            website=WEBSITE, website_label="Website",
+            copyright="Copyright © 2026 Wesley Hayslip\n"
+                      "Developed with the help of Claude, an AI assistant by Anthropic",
+            authors=["Wesley Hayslip"], license_type=Gtk.License.GPL_2_0)
+        dialog.add_credit_section("Settings pages by", ["The Linux Mint team"])
+        try:
+            dialog.set_logo(Gtk.IconTheme.get_default().load_icon(ICON, 128, 0))
+        except GLib.Error:
+            dialog.set_logo_icon_name(ICON)
         dialog.run()
         dialog.destroy()
 
@@ -805,6 +815,7 @@ class SidebarWindow(cs.MainWindow):
                 self.show_info("dialog-warning", f"{page.name} could not be shown here.",
                                "Open in System Settings",
                                lambda: self.start_program(["cinnamon-settings", row.page_id]))
+        self.window.set_icon_name(ICON)  # the original shows the icon of the page
         self.window.set_title(APP_NAME if row.page_id == OVERVIEW else f"{APP_NAME} > {page.name}")
         self.update_star()
         self.cancel_settle()
