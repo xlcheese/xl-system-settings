@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=xl-System Settings
+Comment=Cinnamon settings with a sidebar, favorites and an overview
+Exec=xl-system-settings
+Icon=preferences-desktop
+Categories=Settings;
+Keywords=settings;preferences;control;backup;favorites;
+OnlyShowIn=X-Cinnamon;
+StartupNotify=true
