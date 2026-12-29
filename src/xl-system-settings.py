@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 APP_ID = "xl-system-settings"
 APP_NAME = "xl-System Settings"
-VERSION = "0.9.2"  # also read by build-deb.sh
+VERSION = "0.9.3"  # also read by build-deb.sh
 WEBSITE = "https://github.com/xlcheese/xl-system-settings"
 HERE = os.path.dirname(os.path.realpath(__file__))
 CS_DIR = os.environ.get("CINNAMON_SETTINGS_DIR", "/usr/share/cinnamon/cinnamon-settings")
@@ -37,6 +37,7 @@ OVERVIEW = "overview"
 REPLACED = {"user": "mintsysadm-settings-user"}
 WIDTH = 960  # the narrowest window: half of a 1920 pixel wide screen
 HEIGHT = 700
+SMALLEST_MARGIN = 12  # beside a page that needs the room
 
 
 def parse_args():
@@ -797,7 +798,7 @@ class SidebarWindow(cs.MainWindow):
                 if page.stack is None:
                     self.stack_switcher.set_stack(None)
                 self.content_box_sw.get_vadjustment().set_value(0)
-                self.narrow_hot_corners(page)
+                self.narrow_page(page)
             except Exception:
                 traceback.print_exc()
                 self.current_sidepage = None
@@ -849,15 +850,36 @@ class SidebarWindow(cs.MainWindow):
         self.extra.set_visible(bool(mine))
         return True
 
-    def narrow_hot_corners(self, page):
-        """Make the drawing on this page smaller if it would widen the window."""
-        drawing = getattr(page.module, "cornerDisplay", None)
-        if drawing is None:
-            return
-        extra = self.content_box_sw.get_preferred_width()[0] - (WIDTH - self.sidebar_width - 1)
-        width = drawing.get_size_request()[0]
-        if extra > 0 and width > 0:
+    def narrow_page(self, page):
+        """Make a page fit the narrowest window, if it can. Returns True if it changed.
+
+        Cinnamon leaves 80 pixels free on both sides of its pages, which wide pages
+        can do without. On Hot Corners, the drawing can be smaller.
+        """
+        content = self.main_stack.get_visible_child()
+        extra = content.get_preferred_width()[0] - (WIDTH - self.sidebar_width - 1)
+        if extra <= 0:
+            return False
+        drawing = getattr(getattr(page, "module", None), "cornerDisplay", None)
+        width = drawing.get_size_request()[0] if drawing is not None else 0
+        if width > 0:
             drawing.set_size_request(max(120, width - extra), -1)
+            return width > 120
+
+        # All tabs of a page get the same margins, so that nothing jumps between them.
+        changed = False
+        waiting = [content]
+        while waiting:
+            widget = waiting.pop()
+            margin = min(widget.get_margin_start(), widget.get_margin_end())
+            if margin >= 40:
+                smaller = max(SMALLEST_MARGIN, margin - (extra + 1) // 2)
+                widget.set_margin_start(smaller)
+                widget.set_margin_end(smaller)
+                changed = True
+            elif isinstance(widget, Gtk.Container):
+                waiting.extend(widget.get_children())
+        return changed
 
     def normal_size(self):
         """The size the user chose, without what a wide page added to it."""
@@ -877,7 +899,10 @@ class SidebarWindow(cs.MainWindow):
         def check():
             now = tuple(self.window.get_size())
             if now[0] > size[0] and self.shown_page is page:
-                self.grown = (size, now)
+                if self.narrow_page(page):  # something was added after the page opened
+                    self.fit_window(size)
+                else:
+                    self.grown = (size, now)
             return GLib.SOURCE_REMOVE
         page = self.shown_page
         GLib.timeout_add(150, check)

@@ -2,6 +2,11 @@
 
 Versions 0.9.x are test versions. 1.0 will be the first stable release.
 
+## 0.9.3
+
+- Wide pages, such as Power Management on a laptop, no longer make the window wider.
+  They use some of the empty space beside them instead
+
 ## 0.9.2
 
 - Fixed the missing icon beside "Your system is up to date" on Mint 27
