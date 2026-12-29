@@ -1,0 +1,9 @@
+xl-system-settings (0.9.4) noble; urgency=medium
+
+  * First version in the xl-apps PPA.
+  * An icon of its own, in the style of the other xl apps.
+  * The icon stays the same on every page, so the window is easy to find in
+    the panel.
+  * New About window.
+
+ -- Wesley Hayslip <xl_cheese@hotmail.com>  Tue, 29 Dec 2026 09:30:00 -0600

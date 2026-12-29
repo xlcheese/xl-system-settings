@@ -1,0 +1,37 @@
+#!/usr/bin/make -f
+
+NAME = xl-system-settings
+DEST = debian/$(NAME)
+APP = $(DEST)/usr/share/$(NAME)
+ICON = io.github.xlcheese.XlSystemSettings.svg
+VERSION = $(shell sed -n 's/^VERSION = "\([^"]*\)".*/\1/p' src/$(NAME).py)
+PACKAGE_VERSION = $(shell dpkg-parsechangelog -S Version)
+
+%:
+	dh $@ --with python3
+
+# The About window and the package must show the same version
+override_dh_auto_build:
+	@test "$(VERSION)" = "$(PACKAGE_VERSION)" || { \
+		echo "VERSION in src/$(NAME).py is $(VERSION), but debian/changelog says $(PACKAGE_VERSION)" >&2; exit 1; }
+
+override_dh_auto_install:
+	install -d $(DEST)/usr/bin $(APP)/icons
+	install -m 644 src/xl_*.py $(APP)/
+	install -m 755 src/$(NAME).py src/xl_reports.py $(APP)/
+	install -m 644 src/icons/xl-*.svg $(APP)/icons/
+	for size in 16x16 24x24 32x32 scalable; do \
+		install -D -m 644 src/icons/hicolor/$$size/apps/$(ICON) \
+			$(DEST)/usr/share/icons/hicolor/$$size/apps/$(ICON); \
+	done
+	# Software Manager looks for an apt package's icon by the package's name
+	install -D -m 644 src/icons/hicolor/scalable/apps/$(ICON) $(DEST)/usr/share/pixmaps/$(NAME).svg
+	install -D -m 644 src/$(NAME).desktop $(DEST)/usr/share/applications/$(NAME).desktop
+	ln -s ../share/$(NAME)/$(NAME).py $(DEST)/usr/bin/$(NAME)
+
+override_dh_installchangelogs:
+	dh_installchangelogs CHANGELOG.md
+
+# Compile the program's modules on install, remove the compiled copies on uninstall
+override_dh_python3:
+	dh_python3 /usr/share/$(NAME)

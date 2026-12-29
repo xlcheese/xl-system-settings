@@ -24,7 +24,7 @@ from types import SimpleNamespace
 APP_ID = "xl-system-settings"
 APP_NAME = "xl-System Settings"
 ICON = "io.github.xlcheese.XlSystemSettings"
-VERSION = "0.9.4"  # also read by build-deb.sh
+VERSION = "0.9.4"  # keep the same as in debian/changelog
 WEBSITE = "https://github.com/xlcheese/xl-system-settings"
 HERE = os.path.dirname(os.path.realpath(__file__))
 CS_DIR = os.environ.get("CINNAMON_SETTINGS_DIR", "/usr/share/cinnamon/cinnamon-settings")

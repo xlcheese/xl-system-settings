@@ -1,0 +1,30 @@
+Source: xl-system-settings
+Section: x11
+Priority: optional
+Maintainer: Wesley Hayslip <xl_cheese@hotmail.com>
+Build-Depends: debhelper-compat (= 13), dh-python, python3
+Standards-Version: 4.6.2
+Homepage: https://github.com/xlcheese/xl-system-settings
+Vcs-Git: https://github.com/xlcheese/xl-system-settings.git
+Vcs-Browser: https://github.com/xlcheese/xl-system-settings
+Rules-Requires-Root: no
+
+Package: xl-system-settings
+Architecture: all
+Depends: ${misc:Depends},
+         ${python3:Depends},
+         python3-gi,
+         cinnamon-common (>= 6.0),
+         dconf-cli,
+         gir1.2-nm-1.0,
+         gir1.2-cvc-1.0,
+         pciutils
+Conflicts: cinnamon-settings-sidebar
+Replaces: cinnamon-settings-sidebar
+Description: Cinnamon System Settings with a sidebar and an overview
+ xl-System Settings shows the installed Cinnamon settings pages in one
+ window, with a searchable sidebar instead of a grid of icons. The Overview
+ page has hardware information, favorites, quick controls and the system
+ status. Cinnamon's settings can be backed up to one file and restored.
+ .
+ The original System Settings is not changed.
