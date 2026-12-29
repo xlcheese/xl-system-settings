@@ -3,6 +3,8 @@
 Cinnamon's System Settings with a sidebar, favorites, Back and Forward, and an
 Overview page.
 
+![The Overview page](screenshots/xl-SystemSettingslighttheme.png)
+
 It has no settings pages of its own. It loads the pages of the `cinnamon-settings`
 already on your computer, so they look and behave the same and update with Cinnamon.
 The original System Settings is not changed.
@@ -24,6 +26,13 @@ Open **xl-System Settings** from the menu. Remove it with
 To try it without installing: `python3 src/xl-system-settings.py`
 
 To build the package yourself: `./build-deb.sh`. The result is in `dist/`.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Themes](screenshots/xl-SystemSettingsThemes.png)<br>Themes | ![Backgrounds](screenshots/xl-SystemSettingsBackgrounds.png)<br>Backgrounds, in a dark theme |
+| ![Applets](screenshots/xl-SystemSettingsApplets.png)<br>Applets | ![Power Management](screenshots/xl-SystemSettingPowerManagement.png)<br>Power Management on a laptop |
 
 ## Overview
 
