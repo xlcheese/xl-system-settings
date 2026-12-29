@@ -7,7 +7,12 @@ Your settings open in one window, with a sidebar to quickly see and switch betwe
 The Overview page gives you brief hardware information, Favorites for the settings you use
 most, and a few Quick controls.
 
-[Install on Linux Mint 22 and 27](#install)
+<p align="center"><a href="#install">Install on Linux Mint 22 and 27</a></p>
+
+<p align="center">
+  <img src="screenshots/xl-SystemSettingslighttheme.png" width="840"
+       alt="xl-System Settings in a custom light theme">
+</p>
 
 | Mint's System Settings | xl-System Settings |
 |---|---|
@@ -22,11 +27,20 @@ Linux Mint 27 (Cinnamon 6.8). It needs Cinnamon 6.0 or newer.
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![Overview](screenshots/xl-SystemSettingslighttheme.png)<br>Overview, in a custom light theme | ![Overview](screenshots/xl-SystemSettings.png)<br>Overview, in a custom dark theme |
-| ![Themes](screenshots/xl-SystemSettingsThemes.png)<br>Themes | ![Backgrounds](screenshots/xl-SystemSettingsBackgrounds.png)<br>Backgrounds, in a dark theme |
-| ![Applets](screenshots/xl-SystemSettingsApplets.png)<br>Applets | ![Power Management](screenshots/xl-SystemSettingPowerManagement.png)<br>Power Management on a laptop |
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/xl-SystemSettingslighttheme.png" alt="Overview"><br>Overview, in a custom light theme</td>
+    <td width="50%"><img src="screenshots/xl-SystemSettings.png" alt="Overview"><br>Overview, in a custom dark theme</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/xl-SystemSettingsThemes.png" alt="Themes"><br>Themes</td>
+    <td><img src="screenshots/xl-SystemSettingsBackgrounds.png" alt="Backgrounds"><br>Backgrounds, in a dark theme</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/xl-SystemSettingsApplets.png" alt="Applets"><br>Applets</td>
+    <td><img src="screenshots/xl-SystemSettingPowerManagement.png" alt="Power Management"><br>Power Management on a laptop</td>
+  </tr>
+</table>
 
 ## Overview
 
@@ -94,16 +108,6 @@ Open **xl-System Settings** from the menu. Remove it with
 To try it without installing: `python3 src/xl-system-settings.py`
 
 To build the package yourself: `./build-deb.sh`. The result is in `dist/`.
-
-## If it starts slowly
-
-Run `xl-system-settings --timing` in a terminal. It shows each step of the start with the
-time, and what the program was doing whenever it stopped responding.
-
-## Limits
-
-It builds on internal parts of cinnamon-settings (the `MainWindow` class), so a large
-rewrite of that program could break it. The original System Settings would still work.
 
 ## License
 
