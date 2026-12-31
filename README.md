@@ -95,7 +95,16 @@ Besides backup and restore, the menu can restart Cinnamon and open Looking Glass
 Cinnamon's troubleshooting tool.
 
 ## Install
+From the xl-apps PPA, so new versions come through Update Manager like any
+other app:
 
+```bash
+sudo add-apt-repository ppa:xl-cheese/xl-apps
+```
+
+```bash
+sudo apt update && sudo apt install xl-system-settings
+```
 Download the `.deb` file from the
 [Releases](https://github.com/xlcheese/xl-system-settings/releases) page, then run this in
 the download folder:
